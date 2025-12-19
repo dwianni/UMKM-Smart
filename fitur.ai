@@ -1,0 +1,13 @@
+app.post('/ai-caption', async (req, res) => {
+  const { produk, deskripsi } = req.body;
+
+  const response = await openai.chat.completions.create({
+    model: "gpt-4o-mini",
+    messages: [{
+      role: "user",
+      content: `Buat caption IG promosi UMKM untuk produk ${produk}: ${deskripsi}`
+    }]
+  });
+
+  res.json({ caption: response.choices[0].message.content });
+});

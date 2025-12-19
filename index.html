@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>UMKM Smart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="login">
+  <h1>UMKM Smart</h1>
+  <p class="tagline">Login UMKM</p>
+  <input id="username" placeholder="Nama Usaha">
+  <button onclick="login()">Masuk</button>
+</div>
+
+<!-- APLIKASI -->
+<div class="card hidden" id="app">
+  <h2>Promosi Produk</h2>
+
+  <input id="produk" placeholder="Nama Produk">
+
+  <select id="kategori">
+    <option value="kuliner">Kuliner</option>
+    <option value="fashion">Fashion</option>
+    <option value="kerajinan">Kerajinan</option>
+  </select>
+
+  <select id="gaya">
+    <option value="santai">Santai</option>
+    <option value="jualan">Hard Selling</option>
+    <option value="edukasi">Edukasi</option>
+  </select>
+
+  <textarea id="deskripsi" placeholder="Deskripsi Produk"></textarea>
+
+  <button onclick="buatCaption()">Buat Caption</button>
+  <button class="secondary" onclick="uploadIG()">Upload ke Instagram</button>
+  <button class="secondary" onclick="bukaDashboard()">Dashboard Admin</button>
+
+  <div id="hasil"></div>
+
+  <h3>Riwayat Caption</h3>
+  <div id="riwayat"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+<div class="card hidden" id="dashboard">
+  <h2>Dashboard Admin</h2>
+
+  <div class="stat">
+    <p>Total Caption Dibuat</p>
+    <h3 id="totalCaption">0</h3>
+  </div>
+
+  <div class="stat">
+    <p>Total Upload Promosi</p>
+    <h3 id="totalUpload">0</h3>
+  </div>
+
+  <div class="stat">
+    <p>Kategori Terpopuler</p>
+    <h3 id="kategoriPopuler">-</h3>
+  </div>
+
+  <button class="secondary" onclick="kembali()">Kembali ke Aplikasi</button>
+</div>
+</html>
